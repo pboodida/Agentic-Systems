@@ -123,6 +123,7 @@ Extend the agent with a tool for generating complex outputs — documents or cod
 1. Branch off `agentic`: `git checkout agentic && git checkout -b <user-ldap-id>/agentic-submission`.
 2. Build your project on that branch.
 3. Open a Pull Request targeting the `agentic` branch.
+   - **PR title must follow the convention `First Last - Module Name`** (e.g. `Piotr Wisniewski - Agentic Systems`). This is how your professor identifies whose submission they are reading.
 4. Two AI reviewers (Claude + Gemini) run automatically and each posts a sticky PR comment with verdict, technical-requirements table, per-phase analysis, and action items.
 5. Push more commits to re-trigger the reviewers. Each bot updates its existing comment in place.
 6. When you reach `passed` / `passed_with_notes` on both, request final review from your professor.
