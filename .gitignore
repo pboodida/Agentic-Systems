@@ -1,0 +1,29 @@
+# Environments & secrets
+.venv/
+venv/
+env/
+.env
+*.env
+credentials/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Bundled tools (large, not project code)
+google-cloud-sdk/
+google-cloud-cli-*.tar.gz
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log

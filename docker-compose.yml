@@ -1,0 +1,32 @@
+# docker-compose.yml
+services:
+  news_agent:
+    build: .
+    container_name: news_agent_service
+    command: python -m src.agents.tools.news_api
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials/gcp-key.json
+    volumes:
+      - ./credentials:/app/credentials:ro
+      - ./data:/app/data:ro
+    env_file:
+      - .env
+
+  main_app:
+    build: .
+    container_name: main_agent_app
+    command: streamlit run app.py --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials/gcp-key.json
+    volumes:
+      - ./credentials:/app/credentials:ro
+      - ./data:/app/data:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    env_file:
+      - .env
+    depends_on:
+      - news_agent
