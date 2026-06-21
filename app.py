@@ -12,7 +12,7 @@ from google.adk.agents import BaseAgent
 from google.genai import types
 
 # Correctly import the Workflow AND the state reset function from main_graph.py
-from src.workflow.main_graph import agentic_rag_workflow, reset_workflow_state
+from src.workflow.main_graph import agentic_rag_workflow
 
 st.set_page_config(page_title="RAG Agent", page_icon="🏢")
 st.title("🏢 Enterprise Multi-Agent RAG (Vertex AI)")
@@ -31,7 +31,7 @@ user_query = st.chat_input("Ask a question...")
 
 if user_query:
     # --- PHASE 4 FIX: Reset the autonomous loop counter for the new query ---
-    reset_workflow_state(max_iters=3)
+    # reset_workflow_state(max_iters=3)
     
     # Display user query in UI
     st.chat_message("user").markdown(user_query)

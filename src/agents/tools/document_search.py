@@ -7,7 +7,7 @@ from langchain_community.vectorstores import FAISS
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_DIR, "..", "..", ".."))
 VECTOR_STORE_DIR = os.path.join(PROJECT_ROOT, "data", "faiss_p1")
-GCP_PROJECT = "gd-gcp-gridu-genai"
+GCP_PROJECT = "gd-gcp-internship-ds"
 
 print("🧠 Initializing LangChain Vertex AI Embeddings...")
 embeddings = VertexAIEmbeddings(
